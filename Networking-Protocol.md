@@ -1,10 +1,10 @@
 ## Networking Protocol
 
-This describes the concept of network communication bettween the app and the server
+Concept of network communication between app and server
 
 ---
 #### NOT FINAL:
- While we don't reach a stable 1.0 release this can and WILL we changed without announcement
+Until we haven't reached a stable 1.0 release, this can and WILL be changed without announcement. 
 
 
 ---
@@ -12,8 +12,8 @@ This describes the concept of network communication bettween the app and the ser
 - TCP sockets are used
 - Messages are formated as encoded json
 - If a client wants Authorisation: Section -> Client Authorisation
-- After the client is authorised the client has to encrypt his messages with the servers public key
-- The server uses diffrent public and private keys each times
+- After the client is authorised, it has to encrypt it's messages with the servers public key
+- The server uses different public and private keys each time
 - Client keys should be generated/used device bound. 
 
 
@@ -28,7 +28,7 @@ REQUEST    ----->
 
 ---
 #### Json fields:
-Here we define what fields the sent can/must have
+Here we define, what fields the message can/must contain
 
 
 
@@ -40,7 +40,7 @@ Here we define what fields the sent can/must have
 ##### error
 - required: False
 - type: dict
-- content: If an error happend this contains 2 fields
+- content: If an error occurred, this contains 2 fields
 - required-dict-fields:
     - msg: Error message which client can display to user
     - type: The exception class name
@@ -71,14 +71,14 @@ Client  ---->   Server
     }
 }
 ```
-If the client is not in trusted clients (They key is used for this)
+If the client is not in "trusted clients" (Their key is used for checking this)
 ```
 Server  ---->   Client
 {
     'code': 102
 }
 ```
-if the client is in trusted clients (The key is used for this)
+if the client is in "trusted clients" (Their key is used for checking this)
 ```
 Server  ---->   Client
 {
@@ -88,7 +88,7 @@ Server  ---->   Client
     }
 }
 ```
-If the client was in the trusted clients the server will now accept and process the encrypted messaged by the client
+If the client was in "trusted clients" the server will now accept and process the encrypted messages from this client
 
 ---
 #### Sending an action to server:
